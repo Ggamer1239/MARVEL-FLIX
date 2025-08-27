@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universo Marvel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark-mode">
+    <header>
+        <div class="logo">
+            <h1>MARVEL FLIX</h1>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#filmes">Filmes</a></li>
+                <li><a href="#series">Séries</a></li>
+                <li><a href="#personagens">Personagens</a></li>
+                <li><a href="#fases">Fases do UCM</a></li>
+                <li><a href="#linha-do-tempo">Linha do Tempo</a></li>
+                <li><a href="#recomendador">Recomendador</a></li>
+            </ul>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle">
+            <i class="fas fa-sun"></i>
+        </button>
+    </header>
+
+    <main>
+        <div class="content">
+
+            <section id="sobre" class="intro-section">
+                <div class="intro-card">
+                    <p>Olá! Este é um site que ajuda quem está querendo saber sobre o universo da Marvel. Ele foi feito por um fã que ama muito essa franquia e só quer ajudar os outros a entenderem também. Esperamos que se divirtam no site, e estamos sempre tentando melhorá-lo!</p>
+                </div>
+            </section>
+
+            <section id="filmes" class="content-section">
+                <div class="section-header-with-search">
+                    <h2>Filmes</h2>
+                    <input type="text" id="movie-search" placeholder="Pesquisar filmes...">
+                </div>
+                <div id="movie-results" class="results-container active"></div>
+            </section>
+
+            <section id="series" class="content-section">
+                <div class="section-header-with-search">
+                    <h2>Séries</h2>
+                    <input type="text" id="series-search" placeholder="Pesquisar séries...">
+                </div>
+                <div id="series-results" class="results-container active"></div>
+            </section>
+
+            <section id="personagens" class="content-section">
+                <h2>Personagens</h2>
+                <div id="characters-list-container" class="characters-list-container"></div>
+                <div class="button-container">
+                    <button id="show-more-characters">Ver Mais Personagens</button>
+                </div>
+            </section>
+
+            <section id="fases" class="content-section">
+                <h2>Fases do Universo Cinematográfico Marvel</h2>
+                <div id="phases-container" class="phases-container"></div>
+            </section>
+
+            <section id="linha-do-tempo" class="content-section">
+                <h2>Linha do Tempo (Ordem Cronológica)</h2>
+                <div id="timeline-container" class="timeline-container"></div>
+            </section>
+
+            <section id="recomendador" class="content-section">
+                <h2>Recomendador de Filmes e Séries</h2>
+                <p>Selecione suas preferências para receber recomendações.</p>
+                <div class="recommendation-options">
+                    <div class="option-group">
+                        <h3>Gênero:</h3>
+                        <div class="options-buttons">
+                            <button class="option-button" data-tag="acao">Ação</button>
+                            <button class="option-button" data-tag="ficcao-cientifica">Ficção Científica</button>
+                            <button class="option-button" data-tag="comedia">Comédia</button>
+                            <button class="option-button" data-tag="fantasia">Fantasia</button>
+                            <button class="option-button" data-tag="drama">Drama</button>
+                        </div>
+                    </div>
+                    <div class="option-group">
+                        <h3>Preferência de Enredo:</h3>
+                        <div class="options-buttons">
+                            <button class="option-button" data-tag="origem">História de Origem</button>
+                            <button class="option-button" data-tag="universo-expandido">Universo Expandido</button>
+                            <button class="option-button" data-tag="equipe">Filme de Equipe</button>
+                        </div>
+                    </div>
+                    <div class="option-group">
+                        <h3>Tom:</h3>
+                        <div class="options-buttons">
+                            <button class="option-button" data-tag="serio">Sério e Complexo</button>
+                            <button class="option-button" data-tag="leve">Leve e Divertido</button>
+                            <button class="option-button" data-tag="misterio">Mistério</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="generate-recommendations">Gerar Recomendações</button>
+
+                <div id="recommendations-results" class="results-container active">
+                </div>
+            </section>
+        </div>
+
+        <div id="floating-search-container">
+            <button id="floating-search-button"><i class="fas fa-search"></i></button>
+            <div id="floating-search-bar" class="hidden">
+                <input type="text" id="general-search-input" placeholder="Pesquisa geral...">
+                <button id="close-search-button"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+
+        <div id="character-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-button">&times;</span>
+                <div id="modal-info"></div>
+            </div>
+        </div>
+
+        <div id="movie-series-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-button">&times;</span>
+                <div id="movie-series-info"></div>
+            </div>
+        </div>
+
+        <div id="choice-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-button" id="close-choice-modal">&times;</span>
+                <h3>Múltiplos resultados encontrados:</h3>
+                <p>O que você deseja ver?</p>
+                <div id="choice-options"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 MARVEL FLIX. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
